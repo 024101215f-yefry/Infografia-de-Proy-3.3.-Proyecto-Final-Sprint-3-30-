@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía - MusicStore Web</title>
+    <style>
+        /* =========================================
+           VARIABLES Y CONFIGURACIÓN GENERAL
+           ========================================= */
+        :root {
+            --bg-main: #0D0801;
+            --primary-neon: #A855F7;
+            --secondary-neon: #EC4899;
+            --text-main: #FFFFFF;
+            --text-sec: #CBD5E1;
+            --card-bg: #1E1B2E;
+            --gradient: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a1a; /* Fondo exterior para contraste en navegador */
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            color: var(--text-main);
+            padding: 40px 20px;
+        }
+
+        /* Contenedor principal de la infografía - Ancho Fijo */
+        .infographic-wrapper {
+            width: 1080px;
+            background-color: var(--bg-main);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            padding: 60px;
+        }
+
+        /* =========================================
+           UTILIDADES (GLOW, GRADIENTES, TARJETAS)
+           ========================================= */
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .glow-title {
+            text-shadow: 0 0 20px var(--primary-neon);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--primary-neon);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+        }
+
+        .separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-neon), var(--secondary-neon), transparent);
+            margin: 50px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* =========================================
+           1. ENCABEZADO
+           ========================================= */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1.main-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            color: var(--text-main); /* Base blanca según requerimiento antes de aplicar el shadow */
+        }
+
+        h2.subtitle {
+            font-size: 1.8rem;
+            color: var(--text-sec);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            background: var(--gradient);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .team-info {
+            background: rgba(30, 27, 46, 0.6);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            color: var(--text-sec);
+            display: inline-block;
+        }
+
+        .team-info strong {
+            color: var(--text-main);
+        }
+
+        /* =========================================
+           2. EL PROBLEMA
+           ========================================= */
+        .problem-card {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border-color: var(--secondary-neon);
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .problem-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 10px var(--secondary-neon));
+        }
+
+        .problem-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: var(--text-sec);
+        }
+
+        .problem-text strong {
+            color: var(--secondary-neon);
+            font-size: 1.5rem;
+        }
+
+        /* =========================================
+           3. USUARIOS IDENTIFICADOS
+           ========================================= */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .user-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .user-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .user-header span {
+            font-size: 2.5rem;
+        }
+
+        .user-content h4 {
+            color: var(--primary-neon);
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        ul.styled-list {
+            list-style: none;
+            color: var(--text-sec);
+            line-height: 1.6;
+        }
+
+        ul.styled-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+        }
+
+        ul.styled-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-neon);
+            font-size: 1.2rem;
+            top: -2px;
+        }
+
+        /* =========================================
+           4. METODOLOGÍA
+           ========================================= */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: rgba(168, 85, 247, 0.4);
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            width: 18%;
+            text-align: center;
+            background-color: var(--bg-main);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-neon);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin: 0 auto 15px auto;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+        }
+
+        .step h4 {
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .step p {
+            color: var(--text-sec);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* =========================================
+           5. FUNCIONALIDADES CLAVE
+           ========================================= */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .feature-title {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary-neon);
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.05);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-sec);
+            border-left: 3px solid var(--primary-neon);
+        }
+
+        /* =========================================
+           6. ARQUITECTURA TECNOLÓGICA
+           ========================================= */
+        .architecture-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--primary-neon);
+            margin-bottom: 30px;
+        }
+
+        .arch-node {
+            text-align: center;
+            flex: 1;
+        }
+
+        .arch-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .arch-name {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 1.1rem;
+        }
+
+        .arch-arrow {
+            width: 0;
+            height: 0;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 20px solid var(--secondary-neon);
+            filter: drop-shadow(0 0 5px var(--secondary-neon));
+        }
+
+        .db-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .chip {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid var(--primary-neon);
+            padding: 8px 18px;
+            border-radius: 30px;
+            color: var(--text-sec);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .chip:hover {
+            background: var(--primary-neon);
+            color: #fff;
+            box-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        /* =========================================
+           7. HERRAMIENTAS UTILIZADAS
+           ========================================= */
+        .tools-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .tool-badge {
+            background: var(--card-bg);
+            border: 1px solid rgba(236, 72, 153, 0.5);
+            padding: 12px 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* =========================================
+           8. RESULTADO FINAL
+           ========================================= */
+        .result-box {
+            text-align: center;
+            background: linear-gradient(180deg, var(--card-bg), #110d1c);
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+            border: 1px solid #10B981;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .url-link {
+            font-size: 1.4rem;
+            color: var(--secondary-neon);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 25px;
+            word-break: break-all;
+        }
+
+        .screens-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .screen-item {
+            background: rgba(255,255,255,0.05);
+            padding: 6px 15px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--text-sec);
+        }
+
+        /* =========================================
+           9. PIE DE INFOGRAFÍA
+           ========================================= */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .footer-info {
+            color: var(--text-sec);
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="infographic-wrapper">
+
+        <!-- 1. ENCABEZADO -->
+        <header>
+            <h1 class="main-title glow-title">MusicStore Web</h1>
+            <h2 class="subtitle">Sistema de Información Web de Música Digital</h2>
+            
+            <div class="badges">
+                <span class="badge">Universidad Andina del Cusco</span>
+                <span class="badge">Ingeniería de Sistemas</span>
+                <span class="badge">2026</span>
+            </div>
+
+            <div class="team-info">
+                <strong>Grupo: "Las Fuerzas"</strong> | Integrantes: Araoz Tapia, León Tarco, Quispe Callañaupa
+            </div>
+        </header>
+
+        <div class="separator"></div>
+
+        <!-- 2. EL PROBLEMA -->
+        <section class="card problem-card">
+            <div class="problem-icon">⚠️</div>
+            <div class="problem-text">
+                <strong>El Problema Central:</strong><br>
+                No existe una plataforma centralizada que integre la gestión de música digital para clientes y administradores, generando pérdida de tiempo, desorganización y mala experiencia de usuario.
+            </div>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- 3. USUARIOS IDENTIFICADOS -->
+        <h2 class="section-title gradient-text">Usuarios Identificados</h2>
+        <section class="grid-2">
+            <div class="card">
+                <div class="user-header">
+                    <span>👩🏻‍💼</span>
+                    <div>
+                        <h3>Lucía Vargas, 31 años</h3>
+                        <p class="text-secondary">Administradora</p>
+                    </div>
+                </div>
+                <div class="user-content">
+                    <h4>Frustraciones:</h4>
+                    <ul class="styled-list">
+                        <li>Generar reportes de ingresos manualmente toma mucho tiempo.</li>
+                        <li>Los datos de clientes están dispersos y desorganizados.</li>
+                    </ul>
+                    <h4>Metas:</h4>
+                    <ul class="styled-list">
+                        <li>Ver reportes de ventas desde un dashboard centralizado.</li>
+                        <li>Consultar facturas emitidas rápidamente.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="user-header">
+                    <span>👨🏻‍🎓</span>
+                    <div>
+                        <h3>Carlos Mamani, 23 años</h3>
+                        <p class="text-secondary">Cliente / Estudiante</p>
+                    </div>
+                </div>
+                <div class="user-content">
+                    <h4>Frustraciones:</h4>
+                    <ul class="styled-list">
+                        <li>No puede filtrar canciones por género fácilmente.</li>
+                        <li>No tiene historial claro de sus compras y gastos anteriores.</li>
+                    </ul>
+                    <h4>Metas:</h4>
+                    <ul class="styled-list">
+                        <li>Crear y guardar playlists personales.</li>
+                        <li>Escuchar un preview antes de decidir comprar la música.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- 4. METODOLOGÍA -->
+        <h2 class="section-title gradient-text">Metodología Design Thinking</h2>
+        <section class="timeline">
+            <div class="step">
+                <div class="step-icon">🤝</div>
+                <h4>Fase 1: Empatizar</h4>
+                <p>Identificar necesidades con encuestas</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">🎯</div>
+                <h4>Fase 2: Definir</h4>
+                <p>User Personas y Problem Statement</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">💡</div>
+                <h4>Fase 3: Idear</h4>
+                <p>Brainstorming y Arquitectura de Info</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">🎨</div>
+                <h4>Fase 4: Prototipar</h4>
+                <p>Diseño UI y herramientas de IA</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">🚀</div>
+                <h4>Fase 5: Implementar</h4>
+                <p>Despliegue y testeo en producción</p>
+            </div>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- 5. FUNCIONALIDADES CLAVE -->
+        <h2 class="section-title gradient-text">Funcionalidades Clave</h2>
+        <section class="features-grid">
+            <div class="card">
+                <h3 class="feature-title"><span>🎵</span> Para el Cliente</h3>
+                <div class="feature-item">Explorar catálogo musical completo</div>
+                <div class="feature-item">Filtrar pistas por género o artista</div>
+                <div class="feature-item">Comprar pistas digitales</div>
+                <div class="feature-item">Ver historial de compras y facturas</div>
+                <div class="feature-item">Crear y gestionar playlists personales</div>
+            </div>
+            <div class="card">
+                <h3 class="feature-title"><span>⚙️</span> Para el Administrador</h3>
+                <div class="feature-item">Dashboard de resumen de ventas</div>
+                <div class="feature-item">Ver todas las facturas emitidas</div>
+                <div class="feature-item">Gestionar catálogo de canciones</div>
+                <div class="feature-item">Administrar empleados y clientes</div>
+                <div class="feature-item">Reportes de ingresos por período</div>
+            </div>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- 6. ARQUITECTURA TECNOLÓGICA -->
+        <h2 class="section-title gradient-text">Arquitectura Tecnológica</h2>
+        <section>
+            <div class="architecture-flow">
+                <div class="arch-node">
+                    <div class="arch-icon">🗄️</div>
+                    <div class="arch-name">BD Chinook</div>
+                </div>
+                <div class="arch-arrow"></div>
+                
+                <div class="arch-node">
+                    <div class="arch-icon">⚙️</div>
+                    <div class="arch-name">Backend API</div>
+                </div>
+                <div class="arch-arrow"></div>
+
+                <div class="arch-node">
+                    <div class="arch-icon">💻</div>
+                    <div class="arch-name">Frontend React</div>
+                </div>
+                <div class="arch-arrow"></div>
+
+                <div class="arch-node">
+                    <div class="arch-icon">☁️</div>
+                    <div class="arch-name">Deploy Vercel</div>
+                </div>
+                <div class="arch-arrow"></div>
+
+                <div class="arch-node">
+                    <div class="arch-icon">📱</div>
+                    <div class="arch-name">Usuario Final</div>
+                </div>
+            </div>
+
+            <div class="db-chips">
+                <span class="chip">Artist</span>
+                <span class="chip">Album</span>
+                <span class="chip">Track</span>
+                <span class="chip">Genre</span>
+                <span class="chip">Customer</span>
+                <span class="chip">Invoice</span>
+                <span class="chip">Employee</span>
+                <span class="chip">Playlist</span>
+            </div>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- 7. HERRAMIENTAS UTILIZADAS -->
+        <h2 class="section-title gradient-text">Herramientas Utilizadas</h2>
+        <section class="tools-container">
+            <div class="tool-badge">🎨 Google Stitch</div>
+            <div class="tool-badge">🤖 Google AI Studio</div>
+            <div class="tool-badge">🐙 GitHub</div>
+            <div class="tool-badge">🚀 Vercel</div>
+            <div class="tool-badge">🖼️ Figma</div>
+            <div class="tool-badge">🧠 Miro</div>
+            <div class="tool-badge">🗄️ BD Chinook</div>
+        </section>
+
+        <div class="separator"></div>
+
+        <!-- 8. RESULTADO FINAL -->
+        <h2 class="section-title gradient-text">Resultado Final</h2>
+        <section class="card result-box">
+            <div class="status-badge">✅ 100% Operativo en producción</div>
+            <p class="text-secondary" style="font-size: 1.1rem; margin-bottom: 5px;">URL de Despliegue:</p>
+            <a href="https://proy-3-2-proyecto-final-sprint-2-la.vercel.app" class="url-link glow-title" target="_blank">proy-3-2-proyecto-final-sprint-2-la.vercel.app</a>
+            
+            <p class="text-secondary" style="margin-bottom: 15px; font-weight: bold;">Pantallas Integradas:</p>
+            <div class="screens-list">
+                <span class="screen-item">Login</span>
+                <span class="screen-item">Dashboard</span>
+                <span class="screen-item">Catálogo</span>
+                <span class="screen-item">Mis Compras</span>
+                <span class="screen-item">Playlists</span>
+                <span class="screen-item">Panel Admin</span>
+                <span class="screen-item">Reportes</span>
+                <span class="screen-item">Gestión Empleados</span>
+            </div>
+        </section>
+
+        <!-- 9. PIE DE INFOGRAFÍA -->
+        <footer>
+            <p class="quote gradient-text">"Solución centralizada que transforma la experiencia de compra y gestión de música digital"</p>
+            <p class="footer-info">Universidad Andina del Cusco · Ingeniería de Sistemas · 2026</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
